@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시왕건설</title>
+<meta name="description" content="시왕건설 회사소개, 사업분야, 주요실적, 오시는 길·문의">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijc4IDcwIDk1NyA5NTgiPjxwYXRoIGZpbGw9IiM2YmEzODMiIGQ9Ik0xMzQgNDAxTDM5OCAxMzZBMjI0IDIyNCAwIDAgMSA2OTQgMTE4TDQwMCA0MTJIMzk3QTkzIDkzIDAgMCAwIDMwNCA1MDVWNTA5TDI3MiA1NDBaIi8+PHBhdGggZmlsbD0iIzQzNzdiMSIgZD0iTTcxNyAxMzlMOTcwIDM5MkEyMjQgMjI0IDAgMCAxIDk4NyA2ODdMODA4IDUwOVY0MTJINzEyTDU3OCAyNzhaIi8+PHBhdGggZmlsbD0iI2M2YzBhOCIgZD0iTTExNSA0MjVMMzExIDYyMVY2OTVIMzg2TDUzNSA4NDVMNDA4IDk3MUwxNDMgNzA2QTIyNCAyMjQgMCAwIDEgMTE1IDQyNVpNODM5IDU4M0w5NjYgNzEwTDcxNCA5NjJBMjI0IDIyNCAwIDAgMSA0MzIgOTkwWiIvPjxwYXRoIGZpbGw9IiM0Mzc3YjEiIGQ9Ik01MzEgNDQwSDM5N0E2NS41IDY1LjUgMCAwIDAgMzk3IDU3MUg0NzdBMzEgMzEgMCAwIDEgNDc3IDYzM0gzMzhWNjY4SDQ3N0E2NS41IDY1LjUgMCAwIDAgNDc3IDUzN0gzOTdBMzEuNSAzMS41IDAgMCAxIDM5NyA0NzRINTMxWk01NzAgNDQwSDYwN1Y1NDlBNjkgNjkgMCAwIDAgNjU2IDYxNVY0NDBINjk0VjYxNUE2OSA2OSAwIDAgMCA3NDMgNTQ5VjQ0MEg3ODFWNTYyQTEwNS41IDEwNS41IDAgMCAxIDU3MCA1NjJaIi8+PC9zdmc+">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --text: #1f1e1c;
+    --sub: #45423d;
+    --line: #dcd8cf;
+    --point: #7f0019;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    font-weight: 500;
+    line-height: 1.9;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--point); }
+  a:focus-visible { outline: 1px solid var(--point); outline-offset: 4px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+
+  header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 84px; gap: 24px; }
+  .logo { font-size: 42px; line-height: 1; font-weight: 600; letter-spacing: .08em; color: #111; white-space: nowrap; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo svg { width: .92em; height: .92em; flex: none; }
+  .logo b { font-weight: inherit; position: relative; top: .07em; }
+  .logo span { color: var(--point); }
+  .logo small { font-size: 16px; font-weight: 500; letter-spacing: .04em; color: var(--sub); align-self: flex-end; line-height: 1; }
+  .logo:hover { color: #111; }
+  .call { font-size: 14px; white-space: nowrap; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero { position: relative; }
+  .slides { display: grid; height: calc(100vh - 140px); min-height: 520px; }
+  .slide { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 1s, visibility 1s; }
+  .slide.on { visibility: visible; opacity: 1; }
+  .s1 { background: var(--point); color: var(--bg); }
+  .s2 { background: #e9e5dc; color: var(--text); }
+  .s3 { background: #3b3a37; color: var(--bg); }
+  .copy { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 32px 22px; }
+  .copy small { font-size: 11px; letter-spacing: .32em; margin-bottom: 24px; }
+  .copy h2 { font-weight: 400; font-size: clamp(32px, 5.5vw, 60px); line-height: 1.5; letter-spacing: 0; }
+  .copy p { margin-top: 20px; }
+  .slide svg { display: block; width: 100%; height: 38%; fill: none; stroke: currentColor; stroke-width: 1; opacity: .35; }
+  .control { position: absolute; top: 20px; right: 20px; display: flex; gap: 6px; align-items: center; padding: 4px 10px; background: var(--bg); }
+  button { font: inherit; color: var(--text); background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 1px solid var(--point); outline-offset: 2px; }
+  .dot { width: 24px; height: 24px; }
+  .dot::before { content: ""; display: block; width: 7px; height: 7px; margin: auto; border-radius: 50%; border: 1px solid var(--point); }
+  .dot.on::before { background: var(--point); }
+  .pause { font-size: 12px; padding: 0 4px; }
+
+  .motto { text-align: center; padding: 160px 22px; }
+  .motto small { font-size: 11px; letter-spacing: .32em; color: var(--point); }
+  .motto p { margin-top: 28px; font-weight: 400; font-size: clamp(28px, 4.5vw, 46px); line-height: 1.7; }
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s, transform .9s; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  .quick { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .quick > * { padding: 56px 16px; text-align: center; }
+  .quick > * + * { border-left: 1px solid var(--line); }
+  .quick a:hover { background: var(--point); color: var(--bg); }
+  .quick small { display: block; font-size: 13px; }
+  .quick strong { font-weight: 400; font-size: 26px; white-space: nowrap; }
+
+  .tabs { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tabs ul { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1040px; margin: 0 auto; list-style: none; text-align: center; font-size: 14px; }
+  .tabs li + li { border-left: 1px solid var(--line); }
+  .tabs a { display: block; padding: 16px 4px; }
+  .tabs a:focus-visible { outline-offset: -4px; }
+
+
+  section { padding: 120px 0; border-top: 1px solid var(--line); scroll-margin-top: 56px; }
+  section .wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+  h2 { font-weight: 500; font-size: 22px; letter-spacing: .08em; }
+  h2 small { display: block; font-size: 11px; letter-spacing: .24em; color: var(--point); margin-bottom: 8px; }
+  .lead { font-size: 20px; font-weight: 400; line-height: 1.9; margin-bottom: 24px; }
+  .body { color: var(--sub); max-width: 600px; }
+
+  .figures { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 72px; border-top: 1px solid var(--line); }
+  .figures div { padding-top: 24px; }
+  .figures strong { display: block; font-weight: 400; font-size: 40px; line-height: 1.4; }
+  .figures span { font-size: 13px; color: var(--sub); }
+
+  .ceo { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .ceo h3 { font-size: 22px; margin-bottom: 12px; }
+  .ceo h3 small { font-size: 13px; color: var(--sub); margin-right: 12px; }
+  .ceo p { color: var(--sub); max-width: 600px; }
+  .ceo .award { display: grid; grid-template-columns: 56px minmax(0, 1fr); margin-top: 14px; color: var(--text); }
+  .ceo .award span { color: var(--point); }
+
+  section.full .wrap { grid-template-columns: minmax(0, 1fr); }
+  .strip { min-width: 0; }
+  .fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; list-style: none; }
+  .fields li { border: 1px solid var(--line); }
+  .fields svg { display: block; width: 100%; height: auto; fill: none; stroke: #3b3a37; stroke-width: 1; border-bottom: 1px solid var(--line); }
+  .fields svg .p { stroke: var(--point); }
+  .fields li div { padding: 18px 16px 24px; }
+  .fields h3 { font-size: 16px; line-height: 1.5; }
+  h3 { font-weight: 500; font-size: 18px; margin-bottom: 8px; }
+  .fields p { color: var(--sub); font-size: 14px; line-height: 1.7; }
+  @media (max-width: 900px) {
+    .fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .fields li { display: grid; grid-template-columns: 108px minmax(0, 1fr); align-items: center; }
+    .fields svg { border-bottom: 0; }
+    .fields li div { padding: 12px 14px 12px 6px; }
+    .fields h3 { margin-bottom: 2px; }
+    .fields p { line-height: 1.55; }
+  }
+
+
+  .hist { margin-top: 56px; border-bottom: 1px solid var(--line); }
+  .year { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .year h3 { font-weight: 400; font-size: 30px; line-height: 1.2; margin: 0; }
+  .year ul { list-style: none; }
+  .year li { display: grid; grid-template-columns: 48px minmax(0, 1fr); padding: 3px 0; font-size: 15px; }
+  .year time { color: var(--point); }
+  @media (max-width: 760px) { .year { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
+  .map { margin-top: 40px; }
+  .map > a { display: block; border: 1px solid var(--line); }
+  .map svg { display: block; width: 100%; height: clamp(260px, 38vw, 400px); }
+  .map figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 10px; font-size: 13px; color: var(--sub); }
+  .map figcaption a { border-bottom: 1px solid var(--line); }
+  @media (max-width: 720px) { .map .far { display: none; } } /* map */
+  dl { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px 24px; }
+  dt { color: var(--sub); font-size: 14px; }
+  dd a { border-bottom: 1px solid var(--point); overflow-wrap: anywhere; }
+
+  footer { border-top: 1px solid var(--line); padding: 56px 0 72px; font-size: 13px; color: var(--sub); }
+  footer p + p { margin-top: 8px; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 22px; }
+    header .wrap { gap: 10px; }
+    .logo { font-size: 27px; gap: 7px; }
+    .logo small { font-size: 12px; letter-spacing: 0; }
+    header .wrap { min-height: 68px; }
+    .slides { height: calc(100vh - 124px); min-height: 480px; }
+    .control { top: 10px; right: 10px; }
+    .copy { padding-top: 56px; }
+    .motto { padding: 96px 22px; }
+    .quick { grid-template-columns: 1fr; }
+    .quick > * { padding: 32px 16px; }
+    .quick > * + * { border-left: 0; border-top: 1px solid var(--line); }
+    .tabs ul { font-size: 13px; }
+    section { padding: 72px 0; }
+    section .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .lead { font-size: 18px; }
+    .figures { margin-top: 48px; }
+    .figures strong { font-size: 24px; }
+    dl { grid-template-columns: 76px minmax(0, 1fr); gap: 12px 16px; }
+  }
+</style>
+<script>
+/* 어떻게 열어도 항상 맨 위에서 시작 */
+(function () {
+  function clean() {
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  function top() { window.scrollTo({ top: 0, behavior: 'instant' }); }
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  clean();
+  document.addEventListener('DOMContentLoaded', top);
+  window.addEventListener('pageshow', top);
+  window.addEventListener('hashchange', clean);
+})();
+</script>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="시왕건설"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="78 70 957 958"><path fill="#6ba383" d="M134 401L398 136A224 224 0 0 1 694 118L400 412H397A93 93 0 0 0 304 505V509L272 540Z"/><path fill="#4377b1" d="M717 139L970 392A224 224 0 0 1 987 687L808 509V412H712L578 278Z"/><path fill="#c6c0a8" d="M115 425L311 621V695H386L535 845L408 971L143 706A224 224 0 0 1 115 425ZM839 583L966 710L714 962A224 224 0 0 1 432 990Z"/><path fill="#4377b1" d="M531 440H397A65.5 65.5 0 0 0 397 571H477A31 31 0 0 1 477 633H338V668H477A65.5 65.5 0 0 0 477 537H397A31.5 31.5 0 0 1 397 474H531ZM570 440H607V549A69 69 0 0 0 656 615V440H694V615A69 69 0 0 0 743 549V440H781V562A105.5 105.5 0 0 1 570 562Z"/></svg><b><span>始王</span>建設</b><small>시왕건설</small></a>
+    <a class="call" href="tel:061-741-0600">061-741-0600</a>
+  </div>
+</header>
+
+<div class="hero" role="region" aria-roledescription="슬라이드" aria-label="시왕건설 소개">
+  <h1 class="sr">시왕건설</h1>
+  <div class="slides">
+    <div class="slide s1 on">
+      <div class="copy"><small>SIWANG CONSTRUCTION</small><h2>늘 쓰는 곳을<br>오래 쓰도록</h2><p>학교와 도로, 마을 시설을 고치고 정비합니다.</p></div>
+      <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 319H1200M90 319V190H230V319M230 319V90H340V319M390 319V220L470 150L550 220V319M620 319V60H730V319M730 319V170H860V319M930 319V120H1020V319M1020 319V210H1140V319"/></svg>
+    </div>
+    <div class="slide s2">
+      <div class="copy"><small>WATERPROOFING</small><h2>보이지 않는 곳까지<br>꼼꼼하게</h2><p>화장실 보수부터 옥상 방수까지</p></div>
+      <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 319H1200M200 319V100H1000V319M200 155H1000M200 210H1000M200 265H1000M320 100V155M520 100V155M720 100V155M920 100V155M420 155V210M620 155V210M820 155V210M320 210V265M520 210V265M720 210V265M920 210V265M420 265V319M620 265V319M820 265V319M170 80H1030"/></svg>
+    </div>
+    <div class="slide s3">
+      <div class="copy"><small>ROAD &amp; BRIDGE</small><h2>매일 오가는 길을<br>안전하게</h2><p>국도·지방도 시설물 보수와 교량 정비</p></div>
+      <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 319H1200M0 120H1200M0 146H1200M0 84H1200M30 84V120M90 84V120M150 84V120M210 84V120M270 84V120M330 84V120M390 84V120M450 84V120M510 84V120M570 84V120M630 84V120M690 84V120M750 84V120M810 84V120M870 84V120M930 84V120M990 84V120M1050 84V120M1110 84V120M1170 84V120M218 146V319M262 146V319M196 146V164H284V146M578 146V319M622 146V319M556 146V164H644V146M938 146V319M982 146V319M916 146V164H1004V146"/></svg>
+    </div>
+  </div>
+  <div class="control">
+    <button type="button" class="dot on" aria-label="1번 화면"></button>
+    <button type="button" class="dot" aria-label="2번 화면"></button>
+    <button type="button" class="dot" aria-label="3번 화면"></button>
+    <button type="button" class="pause">정지</button>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="주 메뉴">
+  <ul>
+    <li><a href="#about">회사소개</a></li>
+    <li><a href="#business">사업분야</a></li>
+    <li><a href="#works">주요실적</a></li>
+    <li><a href="#contact">오시는 길·문의</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="motto reveal">
+    <small>PHILOSOPHY</small>
+    <p>꾸밈보다 쓰임을,<br>속도보다 정확함을</p>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2><small>ABOUT</small>회사소개</h2>
+      <div>
+        <p class="body">주식회사 시왕건설은 전라남도 순천에 있는 건설회사입니다. 순천을 비롯해 여수·구례·곡성·화순·영암·고흥 등 전남 곳곳에서 학교 시설을 보수하고, 도로와 교량, 마을 시설을 정비해 왔습니다.</p>
+        <div class="figures">
+          <div><strong>2018</strong><span>설립 (7월 19일)</span></div>
+        </div>
+        <div class="ceo">
+          <h3><small>대표</small>김호빈</h3>
+          <p>1976년 구례~곡성 국도 17호선 공사로 토목 일을 시작해, 1989년부터 현장소장으로 일했습니다. 금광기업 재직 때 남창대교를 시공했습니다.</p>
+          <p class="award"><span>2008</span>대한민국 토목·건축기술대상 건설인 토목부문 우수상 (금광기업 재직 당시)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="business" class="full">
+    <div class="wrap">
+      <h2><small>BUSINESS</small>사업분야</h2>
+      <div class="strip">
+      <ul class="fields" aria-label="사업분야 목록">
+        <li>
+          <svg viewBox="0 0 240 160" aria-hidden="true"><path d="M55 30H185V130H55ZM63 38H116V122H63ZM124 38H177V122H124ZM63 80H116M40 130H200"/><path class="p" d="M130 74V88"/></svg>
+          <div><h3>금속·창호공사</h3><p>창호를 교체하고 방음벽, 방호울타리 같은 금속 시설물을 설치합니다.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 240 160" aria-hidden="true"><path d="M60 130V82M180 130V82M60 95H180M100 130V95M140 130V95M40 130H200M55 80L75 40H165L185 80M77 80L91 40M99 80L107 40M120 80V40M141 80L133 40M163 80L149 40"/><path class="p" d="M45 80H195"/></svg>
+          <div><h3>지붕·건축물조립공사</h3><p>샌드위치패널 해소공사 등 지붕과 외벽을 시공하고 건축물을 조립합니다.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 240 160" aria-hidden="true"><path d="M65 32H165V60H65ZM165 46H185V80H125V95M119 95H131V135H119Z"/><path class="p" d="M65 68H105M65 76H105M65 84H95M65 92H85"/></svg>
+          <div><h3>도장공사</h3><p>건물과 구조물의 표면을 칠해 보호하고 마감합니다.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 240 160" aria-hidden="true"><path d="M45 45H195V130H45ZM45 73H195M45 101H195M82 45V73M132 45V73M107 73V101M157 73V101M82 101V130M132 101V130"/><path class="p" d="M35 38H205"/></svg>
+          <div><h3>습식·방수공사</h3><p>미장·타일 마감과 화장실 보수, 옥상 방수 공사를 합니다.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 240 160" aria-hidden="true"><path d="M45 130V40H195V130ZM45 72L90 66L140 74L195 68M45 102L80 98L125 104L165 99L195 103M90 66L86 40M140 74L146 40M70 99L66 69M112 102L116 70M160 100L156 72M95 100L99 130M145 101L141 130"/><path class="p" d="M35 130H205"/></svg>
+          <div><h3>석공사</h3><p>돌을 다듬고 쌓거나 붙여 시공합니다.</p></div>
+        </li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <h2><small>WORKS</small>주요실적</h2>
+      <div>
+<p class="body">2019년부터의 공사 연혁입니다. 시공 사례가 궁금하시면 전화로 문의해 주세요.</p>
+<div class="hist">
+<div class="year"><h3>2027</h3><ul><li><time datetime="2027-01">1월</time><span>순천 남산초 외 1교(해룡초) 창호 보수공사 (예정)</span></li></ul></div>
+<div class="year"><h3>2026</h3><ul><li><time datetime="2026-10">10월</time><span>순천 향림현대 2차 아파트 편의시설 공사</span></li><li><time datetime="2026-09">9월</time><span>광주전력지사 관내 옥상 방수 등 기타 보수공사</span></li><li><time datetime="2026-07">7월</time><span>조례마을 도로 확장공사</span></li><li><time datetime="2026-07">7월</time><span>국도 17호선 여수 외청교(하) 등 5개소 시설물 보수공사</span></li></ul></div>
+<div class="year"><h3>2025</h3><ul><li><time datetime="2025-10">10월</time><span>2025년 국가어항(국동항) 유지보수공사</span></li><li><time datetime="2025-09">9월</time><span>도사 인안뜰 수문 이설 및 설치공사</span></li><li><time datetime="2025-07">7월</time><span>도사동 조례마을 진입로 확포장공사</span></li><li><time datetime="2025-05">5월</time><span>주암면 둔대마을 도로 확포장공사</span></li><li><time datetime="2025-03">3월</time><span>국도 29호선 화순 이양지구 등 방호울타리 정비공사</span></li></ul></div>
+<div class="year"><h3>2024</h3><ul><li><time datetime="2024-08">8월</time><span>순천효산고 샌드위치패널 해소공사</span></li><li><time datetime="2024-06">6월</time><span>중동초 본관동 내진보강 및 유치원동 외벽 단열 개선공사</span></li></ul></div>
+<div class="year"><h3>2023</h3><ul><li><time datetime="2023-04">4월</time><span>국도 15호선 고흥 중산리 등 3개소 소구조물 보수공사</span></li></ul></div>
+<div class="year"><h3>2022</h3><ul><li><time datetime="2022-12">12월</time><span>순천북초등학교 후관동 화단 정비공사</span></li><li><time datetime="2022-07">7월</time><span>순천북초 후관동 복도 천장 보수공사</span></li><li><time datetime="2022-04">4월</time><span>창촌초 인라인스케이트장 보수공사</span></li><li><time datetime="2022-03">3월</time><span>국도 19호선 구례 죽정지구 등 2개소 방음벽 설치공사</span></li></ul></div>
+<div class="year"><h3>2021</h3><ul><li><time datetime="2021-11">11월</time><span>해룡 산두마을 경로당 보수공사</span></li><li><time datetime="2021-09">9월</time><span>1989부대 비상발전기 보관시설 보수 등 3건</span></li><li><time datetime="2021-08">8월</time><span>주암초 교문 보수공사</span></li><li><time datetime="2021-04">4월</time><span>정원지원센터 환기 개선을 위한 창호 등 정비공사</span></li></ul></div>
+<div class="year"><h3>2020</h3><ul><li><time datetime="2020-08">8월</time><span>영암 장암천 교량 정비공사</span></li><li><time datetime="2020-07">7월</time><span>지방도 857호선 위험수목 제거공사(순천)</span></li><li><time datetime="2020-06">6월</time><span>제1자연과학관 외부 창호 교체공사</span></li><li><time datetime="2020-06">6월</time><span>국도 23호선 영암 입석교 등 3개소 시설물 보수공사</span></li><li><time datetime="2020-06">6월</time><span>국지도 58호선 화순 이양 응급복구공사</span></li><li><time datetime="2020-05">5월</time><span>2020년 지방도 865호선 구례 간전교 등 2개소 보수공사</span></li><li><time datetime="2020-02">2월</time><span>지방도 840호선 곡성 응급복구공사</span></li></ul></div>
+<div class="year"><h3>2019</h3><ul><li><time datetime="2019-10">10월</time><span>초도분교 역사관 설치공사</span></li><li><time datetime="2019-06">6월</time><span>과수연구소 관리사 개보수공사</span></li><li><time datetime="2019-01">1월</time><span>순천왕지초 다목적교실 화장실 보수공사</span></li></ul></div>
+</div>
+</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2><small>CONTACT</small>오시는 길·문의</h2>
+      <div>
+        <dl>
+          <dt>상호</dt><dd>주식회사 시왕건설</dd>
+          <dt>대표</dt><dd>김호빈</dd>
+          <dt>주소</dt><dd>전라남도 순천시 순천만길 7, 203호 (덕월동)</dd>
+          <dt>전화</dt><dd><a href="tel:061-741-0600">061-741-0600</a></dd>
+          <dt>팩스</dt><dd>061-741-0603</dd>
+          <dt>이메일</dt><dd><a href="mailto:siwang1995@naver.com">siwang1995@naver.com</a></dd>
+          <dt>지도</dt><dd><a href="https://map.naver.com/p/search/%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%88%9C%EC%B2%9C%EB%A7%8C%EA%B8%B8%207" target="_blank" rel="noopener">네이버 지도에서 보기</a></dd>
+        </dl>
+        <figure class="map">
+          <a href="https://map.naver.com/p/search/%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%88%9C%EC%B2%9C%EB%A7%8C%EA%B8%B8%207" target="_blank" rel="noopener" title="네이버 지도에서 열기">
+          <svg viewBox="0 0 760 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="시왕건설 위치 지도. 순천시 순천만길 7, 청암대사거리 옆">
+          <rect width="760" height="400" fill="#efece4"/>
+          <path d="M-6 178L7 149L20 116L15 114L16 110L7 106L-1 126L-5 124L-13 145L-9 147L-19 172L-6 178ZM217 30L199 95L244 108L261 44L251 41L251 39L217 30ZM205 103L194 141L202 143L213 137L220 119L223 108L205 103ZM192 113L185 137L159 130L161 127L97 110L96 114L95 115L92 115L42 100L40 105L24 102L25 98L22 98L30 69L47 73L47 76L80 84L88 86L89 83L92 83L94 83L97 86L102 87L102 85L117 89L116 92L152 101L153 98L157 99L158 97L186 104L185 110L192 113ZM713 214L709 228L631 203L635 190L639 191L640 187L641 187L648 168L646 167L649 159L651 160L656 143L653 142L655 134L658 135L661 126L676 131L655 196L713 214ZM600 181L596 195L554 181L557 171L554 170L557 162L560 163L559 167L600 181ZM619 119L616 129L613 128L611 132L579 121L581 117L579 116L582 106L595 110L596 106L592 105L607 63L625 69L609 116L619 119Z" fill="#dfdad0"/>
+          <path d="M333 208L357 141L360 133L387 33L389 27L395 6L397 -2L412 -46L418 -68M602 24L597 33L590 42L528 29L515 26L496 23L482 21L466 20L433 20L422 23L408 26L387 33L367 39L323 51L299 50M835 334L739 197L729 183L718 162L702 126L682 93L671 77L658 65L636 47L602 24L588 18L553 8L513 -3L482 -12L453 -24L429 -37L412 -46M26 -134L-13 -22L-19 -7L-27 26L-69 119M-17 241L-45 163L-49 154L-69 119M-138 -40L-19 -7M360 133L424 154L481 173L537 191L590 42M466 20L424 154M528 29L481 173M263 -61L254 -38L254 -32L255 -30L259 -8L263 5L265 11L284 17M284 17L265 101L260 114L248 135M177 167L122 157L121 156L118 154L113 148L114 136L114 130L111 126L108 125L100 121L28 107L17 99L17 92L28 56L29 53L20 43L20 35L25 17L59 -73L92 -64L113 -58L231 -27L243 -31L255 -30M581 298L593 261L605 224L622 172L639 124L642 113L658 65M622 172L605 165L613 145L617 147L627 116L624 115L637 81M613 145L572 130L577 113M263 5L224 -5L103 -38L96 -28L68 48L68 52L72 57L195 93M231 -27L224 -5L195 93L194 97L193 102L28 56M193 102L197 108L195 117L188 142L108 125M795 -15L791 -35L779 -47L756 -57L731 -66M822 163L802 148L797 142L789 133L788 120L795 108L811 78L812 62L815 41L828 23L827 14L819 1L806 -10L795 -15L785 1L770 18L747 27L726 28L702 31L689 41L689 61L688 75L687 79L682 93M642 113L679 126L687 146L677 185L710 196L739 197M121 156L84 158L88 144L67 138L49 132L33 127L20 162L37 167L43 168L56 168L69 167L84 158M284 17L302 -76M617 232L606 265L593 261M231 -27L228 -48L226 -68M395 6L383 1L378 -4L373 -14L367 -28L361 -44L350 -79M715 345L732 292M49 132L37 167M67 138L56 168M550 287L559 261M389 27L346 18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M254 232L272 213L284 208L294 204L307 199M197 169L210 178L219 187L227 196L234 205L237 215L241 234M307 199L302 196L291 186L287 178L283 166L284 155L292 87M292 87L252 132L248 135L241 142M-75 284L-17 241L24 207L40 197L54 189L71 183L91 179L124 173L177 167L197 169M761 361L715 345L581 298L550 287L492 267L333 208L307 199M826 377L815 377M823 379L815 377M241 142L218 157L197 169M197 169L219 173L236 178L242 179L262 185M307 199L277 189L272 188L262 185M761 361L804 380L819 388L828 393M815 377L807 376L796 373L761 361" fill="none" stroke="#dcd8cf" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M254 232L272 213L284 208L294 204L307 199M197 169L210 178L219 187L227 196L234 205L237 215L241 234M307 199L302 196L291 186L287 178L283 166L284 155L292 87M292 87L252 132L248 135L241 142M-75 284L-17 241L24 207L40 197L54 189L71 183L91 179L124 173L177 167L197 169M761 361L715 345L581 298L550 287L492 267L333 208L307 199M826 377L815 377M823 379L815 377M241 142L218 157L197 169M197 169L219 173L236 178L242 179L262 185M307 199L277 189L272 188L262 185M761 361L804 380L819 388L828 393M815 377L807 376L796 373L761 361" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M292 87L297 60L299 50L310 -1L322 -86M262 185L265 176L268 167L292 87M262 185L249 204L241 234L173 490M184 494L254 232L261 202L262 185" fill="none" stroke="#d3cdbf" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M292 87L297 60L299 50L310 -1L322 -86M262 185L265 176L268 167L292 87M262 185L249 204L241 234L173 490M184 494L254 232L261 202L262 185" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#45423d" text-anchor="middle" stroke="#efece4" stroke-width="4" paint-order="stroke">
+          <text x="170" y="62" font-size="15">청암대학교</text>
+          <text x="189" y="262" font-size="15">청암대사거리</text>
+          <text x="511" y="293" font-size="15" transform="rotate(20 511 293)">순천만길</text>
+          <text x="309" y="62" font-size="15" transform="rotate(-80 309 62)">녹색로</text>
+          <text x="560" y="107" font-size="15">청미래3차아파트</text>
+          <text class="far" x="671" y="304" font-size="14">도사동 행정복지센터</text>
+          </g>
+          <path d="M380 200c-7-13-17-21-17-33a17 17 0 0 1 34 0c0 12-10 20-17 33z" fill="#7f0019"/><circle cx="380" cy="167" r="6" fill="#fff"/>
+          <g><rect x="402" y="146" width="92" height="34" fill="#7f0019"/><text x="448" y="169" font-size="17" text-anchor="middle" fill="#fff">시왕건설</text></g></svg>
+          </a>
+          <figcaption>지도를 누르면 네이버 지도가 열립니다. <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <div class="quick">
+    <div><small>전화 상담</small><strong>061-741-0600</strong></div>
+    <a href="#contact"><small>찾아오시는 분</small><strong>오시는 길</strong></a>
+    <a href="#business"><small>하는 일</small><strong>사업분야</strong></a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>주식회사 시왕건설 · 대표 김호빈 · 사업자등록번호 581-81-01036</p>
+    <p>전라남도 순천시 순천만길 7, 203호 (덕월동) · 061-741-0600</p>
+    <p>© 주식회사 시왕건설</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var slides = document.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.dot');
+  var pause = document.querySelector('.pause');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var now = 0, timer = null;
+
+  function show(i) {
+    now = (i + slides.length) % slides.length;
+    slides.forEach(function (el, n) { el.classList.toggle('on', n === now); });
+    dots.forEach(function (el, n) { el.classList.toggle('on', n === now); });
+  }
+  function play(on) {
+    clearInterval(timer);
+    timer = on ? setInterval(function () { show(now + 1); }, 5000) : null;
+    pause.textContent = on ? '정지' : '재생';
+  }
+  dots.forEach(function (el, n) {
+    el.addEventListener('click', function () { show(n); play(timer !== null); });
+  });
+  pause.addEventListener('click', function () { play(timer === null); });
+  play(!still);
+
+
+  if ('IntersectionObserver' in window && !still) {
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); }
+      });
+    });
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
